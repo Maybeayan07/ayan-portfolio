@@ -10,7 +10,16 @@ import {
 } from "./data";
 import Signal from "./Signal";
 import HireModal from "./components/HireModal";
-import { ArrowUpRight, ArrowUp, Menu, X, Plus } from "lucide-react";
+import {
+  ArrowUpRight,
+  ArrowUp,
+  Menu,
+  X,
+  Plus,
+  Award,
+  Pause,
+  Play,
+} from "lucide-react";
 
 const links = ["Projects", "About", "Skills", "Experience", "Contact"];
 const work = [...projects].sort(
@@ -41,44 +50,101 @@ function Projects() {
           Selected <em>work</em>
         </h2>
       </div>
-      <article className="spot">
-        <div className="clip">
-          <video
-            ref={player}
-            controls={started}
-            poster="/ninja.webp"
-            preload="none"
-            playsInline
-            muted
+      <div className="spot">
+        {[
+          work.find(p => p.id === "3")!,
+          demo,
+          work.find(p => p.id === "1")!,
+        ].map((project, index) => (
+          <article className="raft" key={project.id}>
+            <div className="float">
+              {project.video ? (
+                <div className="clip">
+                  <video
+                    ref={player}
+                    controls={started}
+                    poster="/ninja.webp"
+                    preload="none"
+                    playsInline
+                    muted
 
-            aria-label="A hand movement slices virtual fruit on a laptop screen"
-            onEnded={() => setStarted(false)}
-          >
-            <source src="/ninja.webm" type="video/webm" />
-            <source src={demo.video} type="video/mp4" />
-          </video>
-          {!started && (
-            <button
-              onClick={() => {
-                setStarted(true);
-                player.current?.play().catch(() => setStarted(false));
-              }}
-            >
-              ▶　Play demo
-            </button>
-          )}
-        </div>
-        <div className="story">
-          <small>Featured / Computer vision</small>
-          <h3>{demo.title}</h3>
-          <p>
-            I turned a webcam into a game controller. MediaPipe tracks the
-            player’s hand, and the game checks where its path crosses a fruit to
-            register each slice.
-          </p>
-          <small>Python　/　OpenCV　/　MediaPipe</small>
-        </div>
-      </article>
+                    aria-label="A hand movement slices virtual fruit on a laptop screen"
+                    onEnded={() => setStarted(false)}
+                  >
+                    <source src="/ninja.webm" type="video/webm" />
+                    <source src={demo.video} type="video/mp4" />
+                  </video>
+                  {!started && (
+                    <button
+                      onClick={() => {
+                        setStarted(true);
+                        player.current?.play().catch(() => setStarted(false));
+                      }}
+                    >
+                      ▶　Play demo
+                    </button>
+                  )}
+                </div>
+              ) : (
+                <div aria-hidden="true" className="art">
+                  {index === 0 ? (
+                    <svg viewBox="0 0 320 180">
+                      {Array.from({ length: 61 }, (_, i) => {
+                        const height =
+                          6 +
+                          Math.abs(Math.sin(i * 0.41) * Math.cos(i * 0.12)) *
+                            128 *
+                            Math.sin((i * Math.PI) / 60);
+                        return (
+                          <rect
+                            key={i}
+                            x={9 + 5 * i}
+                            y={90 - height / 2}
+                            width="2.8"
+                            height={height}
+                            rx="1"
+                            style={{ animationDelay: -i * 0.073 + "s" }}
+                          />
+                        );
+                      })}
+                    </svg>
+                  ) : (
+                    <div className="patches">
+                      {Array.from({ length: 64 }, (_, i) => (
+                        <i
+                          key={i}
+                          style={{
+                            opacity: 0.18 + 0.82 * Math.abs(Math.sin(i * 8.14)),
+                            animationDelay: -i * 0.14 + "s",
+                          }}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+              <button
+                className="notes"
+                aria-haspopup="dialog"
+                onClick={() => {
+                  setActive(project);
+                  dialog.current?.showModal();
+                }}
+              >
+                <small>
+                  {
+                    ["Voice / RAG", "Gesture tracking", "Image classification"][
+                      index
+                    ]
+                  }
+                </small>
+                <strong>{project.title}</strong>
+                <ArrowUpRight />
+              </button>
+            </div>
+          </article>
+        ))}
+      </div>
       <div className="bar tools">
         <input
           type="search"
@@ -171,7 +237,41 @@ function Projects() {
     </section>
   );
 }
+const examples: Record<string, string> = {
+  "AI/ML":
+    "I use OpenCV for live camera input and TensorFlow for image classification.",
+  Languages:
+    "Python connects my computer vision projects, from blood smear classification to gesture tracking.",
+  Frontend:
+    "My chatbot pairs a React interface with TypeScript and Tailwind CSS.",
+  Backend:
+    "FastAPI is part of my real-time voice support agent, alongside LiveKit and Deepgram.",
+  Databases: "I work with relational databases and document stores.",
+  Tools:
+    "My development toolkit covers version control, containers, API testing and interface design.",
+};
 export default function App() {
+  const [layer, setLayer] = useState("AI/ML");
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(
+      entries => {
+        for (const entry of entries)
+          if (entry.isIntersecting) {
+            entry.target.classList.add("arrive");
+            observer.unobserve(entry.target);
+          }
+      },
+      { threshold: 0.08 }
+    );
+    document
+      .querySelectorAll(
+        "section h2, .raft, .entry, .snapshot, .schools li, .matrix, .job, .proof article, #contact .actions"
+      )
+      .forEach(node => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
   const [menu, setMenu] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const hire = useRef<HTMLDialogElement>(null);
@@ -225,82 +325,116 @@ export default function App() {
               </a>
             ))}
           </nav>
+          <button
+            className="motion"
+            aria-label={paused ? "Resume motion" : "Pause motion"}
+            title={paused ? "Resume motion" : "Pause motion"}
+            onClick={() => setPaused(!paused)}
+          >
+            {paused ? <Play /> : <Pause />}
+          </button>
           <button className="hire" onClick={open}>
             Hire me <ArrowUpRight />
           </button>
         </div>
       </header>
-      <main id="home" className="wrap">
+      <main id="home" className={paused ? "wrap paused" : "wrap"}>
         <Signal />
         <Projects />
-        <section id="about" className="split">
-          <div>
-            <small>02 / About</small>
-            <h2>
-              About <em>me</em>
-            </h2>
+        <section id="about">
+          <small>02 / About me</small>
+          <div className="bio">
+            <div className="snapshot">
+              <img
+                loading="lazy"
+                src="/ayan.webp"
+                alt="Ayan on a red Jeep at night"
+              />
+              <small>AYAN ALEEM　 /　 BS AI</small>
+            </div>
+            <div>
+              <h2>
+                How does a machine <em>see?</em>
+              </h2>
+              <p>
+                That question got me into machine learning. Today I work with
+                images, language and the web, from tracking a hand in a webcam
+                feed to building a voice agent that can hand a call to a human.
+              </p>
+              <p>
+                Outside coursework, I explore new tools, contribute to open
+                source and share what I learn.
+              </p>
+            </div>
           </div>
-          <div>
-            <p>
-              My interest in machine learning started with a question. How does
-              a machine make sense of an image? That curiosity led me to deep
-              learning, natural language processing and full-stack development.
-            </p>
-            <p>
-              Outside coursework, I explore new tools, contribute to open source
-              and share what I learn.
-            </p>
-            <h3>Education</h3>
-            <p>
-              BS Artificial Intelligence · 2023–2027
-              <br />
-              COMSATS University Islamabad · 7th semester
-            </p>
-            <p>
-              HSSC, Pre-Engineering · FBISE · 2022
-              <br />
-              Army Public College, Attock
-            </p>
-            <p>
-              SSC, Science Group · FBISE
-              <br />
-              Noble Grammar Public Secondary School
-            </p>
-          </div>
+          <h3>Education</h3>
+          <ol className="schools">
+            <li>
+              <small>2023–2027 · 7th semester</small>
+              <strong>BS Artificial Intelligence</strong>COMSATS University
+              Islamabad
+            </li>
+            <li>
+              <small>2022 · FBISE</small>
+              <strong>HSSC · Pre-Engineering</strong>Army Public College, Attock
+            </li>
+            <li>
+              <small>FBISE</small>
+              <strong>SSC · Science Group</strong>Noble Grammar Public Secondary
+              School
+            </li>
+          </ol>
         </section>
-        <section id="skills" className="split">
-          <div>
-            <small>03 / Skills</small>
-            <h2>
-              Tech <em>stack</em>
-            </h2>
-          </div>
-          <div>
-            {Array.from(new Set(skills.map(s => s.category))).map(c => (
-              <div key={c}>
-                <small>{c}</small>
-                <p>
+        <section id="skills">
+          <small>03 / Skills</small>
+          <h2>
+            Tech <em>stack</em>
+          </h2>
+          <div className="matrix">
+            <div className="layers">
+              {Array.from(new Set(skills.map(s => s.category))).map((c, i) => (
+                <button
+                  key={c}
+                  aria-pressed={layer === c}
+                  aria-controls="stack"
+                  onClick={() => setLayer(c)}
+                >
+                  <small>0{i + 1}</small>
+                  {c}
+                  <ArrowUpRight />
+                </button>
+              ))}
+            </div>
+            <div id="stack" aria-live="polite">
+              <div key={layer} className="change">
+                <small>{layer} / Toolkit</small>
+                <div className="chips">
                   {skills
-                    .filter(s => s.category === c)
-                    .map(s => s.name)
-                    .join(" · ")}
-                </p>
+                    .filter(s => s.category === layer)
+                    .map(s => (
+                      <span key={s.name}>{s.name}</span>
+                    ))}
+                </div>
+                <p>{examples[layer]}</p>
               </div>
-            ))}
+            </div>
           </div>
         </section>
-        <section id="experience" className="split">
-          <div>
-            <small>04 / Experience</small>
-            <h2>Experience</h2>
-          </div>
-          <div>
-            {experiences.map(e => (
-              <div key={e.id}>
+        <section id="experience">
+          <small>04 / Experience</small>
+          <h2>
+            On the <em>job</em>
+          </h2>
+          {experiences.map((e, i) => (
+            <article className="job" key={e.id}>
+              <div>
                 <small>
-                  {e.role} {e.duration}
+                  0{i + 1} / {e.role}
                 </small>
                 <h3>{e.company}</h3>
+                <small>{e.duration}</small>
+              </div>
+              <div>
                 <p>{e.description}</p>
                 <details>
                   <summary>Responsibilities</summary>
@@ -311,23 +445,27 @@ export default function App() {
                   </ul>
                 </details>
               </div>
-            ))}
-            <h3 id="certifications">Certifications</h3>
+            </article>
+          ))}
+          <h3 id="certifications">Certifications</h3>
+          <div className="proof">
             {certifications
               .filter(c => c.id !== "3")
               .map(c => (
-                <p key={c.id}>
-                  {c.title}
-                  <br />
-                  <small>
-                    {c.issuer} · {c.date}
-                  </small>
-                </p>
+                <article key={c.id}>
+                  <Award aria-hidden="true" />
+                  <div>
+                    <small>
+                      {c.issuer} / {c.date}
+                    </small>
+                    <strong>{c.title.replace(c.issuer + " ", "")}</strong>
+                  </div>
+                </article>
               ))}
           </div>
         </section>
         <section id="contact">
-          <small>05 / Contact</small>
+          <small>05 / Contact　 ·　 Open to internships & freelance</small>
           <h2>
             Let’s <em>talk.</em>
           </h2>
@@ -340,6 +478,7 @@ export default function App() {
         </section>
       </main>
       <footer className="wrap bar">
+        <strong>Ayan Aleem</strong>
         {socialLinks.map(s => (
           <a key={s.label} href={s.url}>
             {s.label} ↗
