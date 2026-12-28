@@ -8,17 +8,9 @@ import {
   socialLinks,
   type Project,
 } from "./data";
-import resume from "./assets/resume.pdf";
+import Signal from "./Signal";
 import HireModal from "./components/HireModal";
-import {
-  ArrowUpRight,
-  ArrowDown,
-  ArrowUp,
-  Menu,
-  X,
-  Download,
-  Plus,
-} from "lucide-react";
+import { ArrowUpRight, ArrowUp, Menu, X, Plus } from "lucide-react";
 
 const links = ["Projects", "About", "Skills", "Experience", "Contact"];
 const work = [...projects].sort(
@@ -46,7 +38,7 @@ function Projects() {
       <small>01 / Portfolio</small>
       <div className="bar">
         <h2>
-          Project <em>index</em>
+          Selected <em>work</em>
         </h2>
       </div>
       <article className="spot">
@@ -210,7 +202,7 @@ export default function App() {
       >
         <div className="wrap bar">
           <a className="logo" href="#home" onClick={() => setMenu(false)}>
-            AA<span>.</span>
+            A<span>/</span>A
           </a>
           <button
             className="toggle"
@@ -239,42 +231,13 @@ export default function App() {
         </div>
       </header>
       <main id="home" className="wrap">
-        <div className="intro">
-          <div>
-            <small className="role">AI / ML Engineer</small>
-            <h1>
-              Ayan <em>Aleem</em>
-            </h1>
-            <p>
-              I build computer vision systems, voice agents and web apps while
-              studying AI at COMSATS University Islamabad.
-            </p>
-            <div className="actions">
-              <a className="pill" href="#projects">
-                View work <ArrowDown />
-              </a>
-              <a download="Ayan-Aleem-Resume.pdf" href={resume}>
-                Résumé <Download />
-              </a>
-            </div>
-          </div>
-          <figure>
-            <img
-              src="/ayan.webp"
-              alt="Ayan Aleem sitting on a red Jeep at night"
-              fetchPriority="high"
-            />
-            <figcaption>
-              <small>Open for internships & freelance</small>
-            </figcaption>
-          </figure>
-        </div>
+        <Signal />
         <Projects />
         <section id="about" className="split">
           <div>
             <small>02 / About</small>
             <h2>
-              My <em>path</em>
+              About <em>me</em>
             </h2>
           </div>
           <div>
@@ -329,9 +292,7 @@ export default function App() {
         <section id="experience" className="split">
           <div>
             <small>04 / Experience</small>
-            <h2>
-              Field <em>work</em>
-            </h2>
+            <h2>Experience</h2>
           </div>
           <div>
             {experiences.map(e => (
