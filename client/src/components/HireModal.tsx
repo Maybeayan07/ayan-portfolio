@@ -40,11 +40,15 @@ export default function HireModal({
   return (
     <dialog
       ref={dialog}
+      className="contact-dialog"
       aria-labelledby="hire-title"
       onClose={() => setStatus("")}
     >
       <div className="bar">
-        <h3 id="hire-title">Contact Ayan</h3>
+        <div>
+          <small className="modal-kicker">A direct line to Ayan</small>
+          <h3 id="hire-title">Tell me about your idea.</h3>
+        </div>
         <button
           className="close"
           aria-label="Close contact"
@@ -53,19 +57,20 @@ export default function HireModal({
           <X />
         </button>
       </div>
+      <p className="modal-intro">Whether it's an internship, a project or a question, I'd like to hear from you.</p>
       <form onSubmit={submit}>
         <fieldset disabled={loading}>
           <label>
             Name
-            <input name="name" autoComplete="name" required />
+            <input name="name" autoComplete="name" placeholder="Your name" required />
           </label>
           <label>
             Email
-            <input type="email" name="email" autoComplete="email" required />
+            <input type="email" name="email" autoComplete="email" placeholder="you@example.com" required />
           </label>
-          <label>
+          <label className="message-field">
             Message
-            <textarea rows={4} name="message" required />
+            <textarea rows={4} name="message" placeholder="What are you working on?" required />
           </label>
           <button className="pill">
             {loading ? "Sending…" : "Send message ↗"}

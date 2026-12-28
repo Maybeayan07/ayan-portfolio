@@ -496,9 +496,7 @@ export default function App() {
         </section>
         <section id="experience">
           <small>04 / Experience</small>
-          <h2>
-            On the <em>job</em>
-          </h2>
+          <h2>Experience in practice.</h2>
           {experiences.map((e, i) => (
             <article className="job" key={e.id}>
               <div>
@@ -539,15 +537,35 @@ export default function App() {
           </div>
         </section>
         <section id="contact">
-          <small>05 / Contact　 ·　 Open to internships & freelance</small>
-          <h2>
-            Let’s <em>talk.</em>
-          </h2>
-          <div className="actions">
-            <button className="pill" onClick={open}>
-              Send a message <ArrowUpRight />
-            </button>
-            <a href={socialLinks[2].url}>ayanaleem1992@gmail.com</a>
+          <div className="contact-panel">
+            <div className="contact-story">
+              <small className="contact-kicker">05 / Get in touch</small>
+              <h2>What are you<br className="wide-break" /> building?</h2>
+              <p>I'm interested in the problem behind the idea. Tell me what you're working on.</p>
+              <button className="pill" onClick={open}>
+                Start a conversation <ArrowUpRight />
+              </button>
+            </div>
+            <div className="contact-aside">
+              <div className="contact-mark" aria-hidden="true">
+                <svg viewBox="0 0 180 180" fill="none">
+                  <circle cx="90" cy="90" r="72" />
+                  <circle cx="90" cy="90" r="54" />
+                  <circle cx="90" cy="90" r="36" />
+                  <path d="M90 4v172M4 90h172M29 29l122 122M151 29L29 151" />
+                  <g className="contact-needle">
+                    <path d="M90 90L144 36" />
+                    <circle cx="144" cy="36" r="6" />
+                  </g>
+                  <circle cx="90" cy="90" r="5" className="contact-center" />
+                </svg>
+              </div>
+              <div className="contact-availability"><span aria-hidden="true" /> Available for internships & freelance</div>
+              <a className="contact-email" href={socialLinks[2].url}>
+                <span><small>Email me directly</small>ayanaleem1992@gmail.com</span>
+                <ArrowUpRight />
+              </a>
+            </div>
           </div>
         </section>
       </main>
