@@ -99,7 +99,18 @@ export default function Signal() {
         <div className="meta">
           <div>
             <small>Available for internships & freelance</small>
-            <p>I build vision systems, voice agents and web applications.</p>
+            <p className="statement">
+              I build vision systems, voice agents and web applications.
+            </p>
+            <div className="kinetic" aria-hidden="true">
+              I build
+              <div className="reel">
+                <span>vision systems.</span>
+                <span>voice agents.</span>
+                <span>web applications.</span>
+                <span>vision systems.</span>
+              </div>
+            </div>
           </div>
           <div className="actions">
             <a className="pill" href="#projects">
