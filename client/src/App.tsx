@@ -18,14 +18,6 @@ import {
   ArrowLeft,
   ArrowRight,
   Search,
-  AudioLines,
-  ScanEye,
-  Hand,
-  Bot,
-  House,
-  BookOpen,
-  ShoppingBag,
-  Sprout,
   Award,
   Pause,
   Play,
@@ -37,14 +29,14 @@ const work = [...projects].sort(
 );
 const demo = work.find(p => p.video)!;
 const archive = [
-  ["8", Sprout, "IoT", "#86efbc"],
-  ["9", Bot, "Conversational AI", "#a399ff"],
-  ["4", House, "Regression", "#ffb968"],
-  ["6", ShoppingBag, "Mobile", "#ff99bd"],
-  ["5", BookOpen, "Desktop", "#6fdbff"],
-  ["3", AudioLines, "Voice", "#62edff"],
-  ["7", Hand, "Gestures", "#ffba63"],
-  ["1", ScanEye, "Vision", "#a8baff"],
+  ["8", "IoT"],
+  ["9", "Conversational AI"],
+  ["4", "Regression"],
+  ["6", "Mobile"],
+  ["5", "Desktop"],
+  ["3", "Voice"],
+  ["7", "Gestures"],
+  ["1", "Vision"],
 ] as const;
 function Projects() {
   const track = useRef<HTMLDivElement>(null);
@@ -79,11 +71,9 @@ function Projects() {
     return () => observer.disconnect();
   }, [query, featured]);
   const matches = archive
-    .map(([id, Icon, category, tone]) => ({
+    .map(([id, category]) => ({
       project: work.find(p => p.id === id)!,
-      Icon,
       category,
-      tone,
     }))
     .filter(
       ({ project: p, category }) =>
@@ -247,7 +237,7 @@ function Projects() {
           role="group"
           aria-label="Browse projects"
         >
-          {matches.map(({ project: p, Icon, category, tone }) => (
+          {matches.map(({ project: p }) => (
             <button
               className="entry"
               key={p.id}
@@ -257,9 +247,13 @@ function Projects() {
                 dialog.current?.showModal();
               }}
             >
-              <span className="kind" style={{ color: tone }}>
-                <Icon />
-                <small>{category}</small>
+              <span className="cover">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  alt=""
+                  src={p.video ? "/ninja.webp" : p.image}
+                />
               </span>
               <strong>{p.title}</strong>
               <span className="tech">
@@ -472,36 +466,30 @@ export default function App() {
           </ol>
         </section>
         <section id="skills">
-          <small>03 / Skills</small>
-          <h2>
-            Tech <em>stack</em>
-          </h2>
+          <h2>Tech stack</h2>
           <div className="matrix">
-            <div className="layers">
-              {Array.from(new Set(skills.map(s => s.category))).map((c, i) => (
+            <div className="layers" role="group" aria-label="Skill categories">
+              {Array.from(new Set(skills.map(s => s.category))).map(c => (
                 <button
                   key={c}
                   aria-pressed={layer === c}
                   aria-controls="stack"
                   onClick={() => setLayer(c)}
                 >
-                  <small>0{i + 1}</small>
                   {c}
-                  <ArrowUpRight />
                 </button>
               ))}
             </div>
             <div id="stack" aria-live="polite">
               <div key={layer} className="change">
-                <small>{layer} / Toolkit</small>
-                <div className="chips">
+                <p>{examples[layer]}</p>
+                <ul>
                   {skills
                     .filter(s => s.category === layer)
                     .map(s => (
-                      <span key={s.name}>{s.name}</span>
+                      <li key={s.name}>{s.name}</li>
                     ))}
-                </div>
-                <p>{examples[layer]}</p>
+                </ul>
               </div>
             </div>
           </div>

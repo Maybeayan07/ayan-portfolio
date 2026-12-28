@@ -1037,49 +1037,74 @@ nav {
 .proof small {
   color: #ffbc64;
 }
-.matrix {
-  grid-template-columns: 30% 1fr;
-  gap: 0;
-  border: 1px solid var(--rule);
+#skills h2 {
+  font:
+    600 clamp(2.4rem, 5vw, 4.4rem)/1.12 "Manrope Variable",
+    sans-serif;
+  letter-spacing: -0.065em;
+  text-transform: none;
+  margin: 0 0 24px;
+  color: #f5f3ee;
+}
+#skills .matrix {
+  display: block;
+}
+.layers {
+  display: flex;
+  gap: clamp(16px, 3.6vw, 60px);
+  border-bottom: 1px solid #363634;
 }
 .layers button {
-  display: flex;
-  width: 100%;
-  padding: 18px;
-  gap: 16px;
-  font-size: 1.12rem;
-  border-bottom: 1px solid var(--rule);
+  font-weight: 600;
+  padding: 15px 0;
+  color: #a8a8a6;
+  border-bottom: 2px solid transparent;
 }
-.layers svg {
-  margin-left: auto;
+.layers button[aria-pressed="true"],
+.layers button:hover {
+  background: none;
+  border-color: #edb779;
+  color: #fff;
 }
-#stack {
+#stack .change {
   display: grid;
-  align-items: center;
-  background:
-    radial-gradient(circle, #38508c 1px, transparent 1px) 0 0/22px 22px,
-    #0b1531;
-  padding: clamp(20px, 4vw, 70px);
-}
-#stack small {
-  color: var(--red);
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+  align-items: start;
+  padding-top: 36px;
 }
 #stack p {
-  margin-bottom: 0;
-  color: #edf4ff;
+  color: #f1eee8;
+  max-width: 32ch;
+  letter-spacing: -0.035em;
+  line-height: 1.38;
+  font-size: clamp(1.3rem, 2.1vw, 2rem);
+  margin: 0;
 }
-.chips {
+#stack ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 24px;
+}
+#stack li {
+  color: #cececb;
+  margin: 0;
+  font-size: clamp(0.98rem, 1.25vw, 1.2rem);
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 22px;
+  align-items: baseline;
+  gap: 11px;
 }
-.chips span {
-  background: #091125;
-  border: 1px solid #4065ba;
-  padding: 9px 14px;
-  font-weight: 700;
-  font-size: clamp(0.95rem, 1.7vw, 1.65rem);
+#stack li:before {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 5px;
+  background: #e5b27d;
+  border-radius: 50%;
+  align-self: center;
 }
 .job {
   border-left: 1px solid #45546b;
@@ -1181,16 +1206,25 @@ footer strong {
   }
   .layers {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 12px;
   }
   .layers button {
-    font-size: 0.94rem;
-    padding: 12px 8px;
     justify-content: center;
+    font-size: 0.89rem;
+    padding: 12px 0;
   }
-  .layers small,
-  .layers svg {
-    display: none;
+  #stack .change {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-top: 24px;
+  }
+  #stack ul {
+    gap: 12px;
+  }
+  #stack li {
+    font-size: 0.9rem;
+    gap: 7px;
   }
   .job {
     padding-left: 22px;
@@ -1214,7 +1248,6 @@ footer strong {
 .tools,
 .find,
 .paging,
-.kind,
 .tech {
   display: flex;
   align-items: center;
@@ -1299,16 +1332,32 @@ footer strong {
   align-items: stretch;
   justify-content: space-between;
   text-align: left;
-  gap: 28px;
-  border: 1px solid #28313e;
-  background: linear-gradient(120deg, #141c2a, #0b0f16);
+  gap: 14px;
+  overflow: hidden;
   border-radius: 12px;
-  padding: clamp(18px, 2vw, 30px);
+  border: 1px solid #303137;
+  background: #131417;
+  padding: 0 0 18px;
 }
-.kind svg {
-  width: 1.75rem;
-  height: 1.75rem;
-  stroke-width: 1.6;
+.cover {
+  display: block;
+  aspect-ratio: 2.15;
+  overflow: hidden;
+  background: #19191a;
+}
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  transition: scale 0.5s;
+}
+.entry:is(:hover, :focus-visible) img {
+  scale: 1.055;
+}
+.entry strong,
+.entry .tech {
+  padding-inline: 20px;
 }
 .entry strong {
   font-size: clamp(1.25rem, 1.85vw, 1.9rem);
@@ -1330,7 +1379,7 @@ footer strong {
 .entry:is(:hover, :focus-visible) {
   border-color: #5bdcf2;
   color: white;
-  background: #12213b;
+  background: #1b1c1f;
 }
 .entry:hover .tech svg {
   transform: translate(3px, -3px);
@@ -1391,8 +1440,5 @@ footer strong {
   }
   .tools h3 {
     font-size: 1.38rem;
-  }
-  .entry {
-    gap: 22px;
   }
 }

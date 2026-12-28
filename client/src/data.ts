@@ -124,8 +124,7 @@ export const projects: Project[] = [
       "How do linear regression and random forests compare on house prices?",
     longDescription:
       "Comprehensive machine learning project comparing multiple regression models with data preprocessing, feature engineering, and performance evaluation using Random Forest and Linear Regression.",
-    image:
-      "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=500&h=300&fit=crop",
+    image: "/photo-1560518883-ce09059eeffa.jpg",
     technologies: ["Python", "Scikit-learn", "Data Analysis", "Pandas"],
     featured: false,
   },
@@ -136,8 +135,7 @@ export const projects: Project[] = [
     question: "How can a library keep loans and fines in sync?",
     longDescription:
       "Desktop application demonstrating OOP principles with book issue/return functionality, member management, and automated fine calculation.",
-    image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500&h=300&fit=crop",
+    image: "/photo-1551288049-bebda4e38f71.jpg",
     technologies: ["Java", "OOP", "Swing"],
     featured: false,
   },
@@ -148,8 +146,7 @@ export const projects: Project[] = [
     question: "How can shoppers also sell their own shoes?",
     longDescription:
       "Full-featured mobile marketplace application with product search, user authentication, and complete buying/selling workflow for thrift shoes.",
-    image:
-      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=300&fit=crop",
+    image: "/photo-1542291026-7eec264c27ff.jpg",
     technologies: ["React Native", "Firebase", "Authentication"],
     featured: false,
   },
@@ -198,8 +195,7 @@ export const projects: Project[] = [
     question: "How can a React interface respond to questions in real time?",
     longDescription:
       "Designed and built an interactive AI chatbot application using React. Developed a modern, intuitive chat UI and integrated the OpenAI API to generate real-time responses to user queries.",
-    image:
-      "https://images.unsplash.com/photo-1531747118685-ca8fa6e08806?w=500&h=300&fit=crop",
+    image: "/photo-1531747118685-ca8fa6e08806.jpg",
     technologies: ["React", "OpenAI API", "Tailwind CSS", "TypeScript"],
     featured: true,
   },
