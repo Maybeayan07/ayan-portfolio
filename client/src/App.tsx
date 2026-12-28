@@ -466,7 +466,7 @@ export default function App() {
           </ol>
         </section>
         <section id="skills">
-          <h2>Tech stack</h2>
+          <h2>Tech <em>stack</em></h2>
           <div className="matrix">
             <div className="layers" role="group" aria-label="Skill categories">
               {Array.from(new Set(skills.map(s => s.category))).map(c => (
@@ -496,7 +496,7 @@ export default function App() {
         </section>
         <section id="experience">
           <small>04 / Experience</small>
-          <h2>Experience in practice.</h2>
+          <h2>Experience <em>in practice.</em></h2>
           {experiences.map((e, i) => (
             <article className="job" key={e.id}>
               <div>

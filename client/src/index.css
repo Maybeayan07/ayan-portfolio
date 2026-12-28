@@ -1735,3 +1735,71 @@ main > section h2 em {
 }
 
 .contact-email:hover, .contact-email:focus-visible { color: #b0deca; }
+
+
+/* Soft jade is an accent, not a neon-highlighted template. Contact panel stays unchanged. */
+main > section:not(#contact) h2 em {
+  color: #9bcdb8;
+  font-weight: inherit;
+}
+#skills h2 em {
+  color: #9bcdb8;
+}
+.contact-dialog {
+  width: min(94%, 640px);
+  max-height: calc(100dvh - 24px);
+  padding: clamp(20px, 3vw, 32px);
+  background: #171c1b;
+  border-color: #3b4b43;
+  border-radius: 12px 34px 12px 12px;
+}
+.contact-dialog .modal-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #adc7ba;
+  text-transform: none;
+  letter-spacing: .025em;
+  font-size: .81rem;
+}
+.contact-dialog .modal-kicker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: #9bcdb8;
+  border-radius: 50%;
+}
+.contact-dialog h3 { margin-top: 7px; font-size: clamp(1.8rem, 3.4vw, 2.35rem); }
+.contact-dialog .modal-intro { margin: 9px 0 20px; font-size: .89rem; }
+.contact-dialog fieldset { gap: 12px 14px; }
+.contact-dialog input, .contact-dialog textarea { padding: 10px 12px; margin-top: 5px; background: #111514; }
+.contact-dialog .send-row {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 3px;
+}
+.contact-dialog .send-row small {
+  color: #a3afa7;
+  font: 550 .76rem/1.4 "Manrope Variable", sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.contact-dialog .send-row .pill {
+  width: auto;
+  gap: 26px;
+  padding: 13px 18px;
+}
+.contact-dialog .send-row svg { flex: none; }
+.contact-dialog [role="status"]:empty { margin: 0; }
+.contact-dialog .actions { margin-top: 16px; padding-top: 14px; gap: 9px 16px; }
+@media (max-width: 520px) {
+  .contact-dialog fieldset { gap: 10px; }
+  .contact-dialog .modal-intro { margin: 8px 0 15px; }
+  .contact-dialog .send-row { flex-direction: column-reverse; align-items: stretch; gap: 7px; }
+  .contact-dialog .send-row small { text-align: center; }
+  .contact-dialog .send-row .pill { width: 100%; }
+}

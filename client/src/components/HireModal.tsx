@@ -1,5 +1,5 @@
 import { useState, type RefObject } from "react";
-import { X } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import resume from "../assets/resume.pdf";
 import { socialLinks } from "../data";
 
@@ -46,8 +46,8 @@ export default function HireModal({
     >
       <div className="bar">
         <div>
-          <small className="modal-kicker">A direct line to Ayan</small>
-          <h3 id="hire-title">Tell me about your idea.</h3>
+          <small className="modal-kicker">In my inbox</small>
+          <h3 id="hire-title">Drop me a note.</h3>
         </div>
         <button
           className="close"
@@ -57,7 +57,7 @@ export default function HireModal({
           <X />
         </button>
       </div>
-      <p className="modal-intro">Whether it's an internship, a project or a question, I'd like to hear from you.</p>
+      <p className="modal-intro">A project, an opportunity, or just a question? I'm listening.</p>
       <form onSubmit={submit}>
         <fieldset disabled={loading}>
           <label>
@@ -70,11 +70,14 @@ export default function HireModal({
           </label>
           <label className="message-field">
             Message
-            <textarea rows={4} name="message" placeholder="What are you working on?" required />
+            <textarea rows={3} name="message" placeholder="What are you working on?" required />
           </label>
-          <button className="pill">
-            {loading ? "Sending…" : "Send message ↗"}
-          </button>
+          <div className="send-row">
+            <small>All fields required</small>
+            <button className="pill" type="submit">
+              {loading ? "Sending…" : "Send message"} <ArrowUpRight aria-hidden="true" />
+            </button>
+          </div>
         </fieldset>
         <div role="status">{status}</div>
       </form>
