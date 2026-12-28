@@ -79,7 +79,6 @@ export default function HireModal({
             {s.label} ↗
           </a>
         ))}
-        <a href="https://calendly.com/ayanaleem">Schedule meeting ↗</a>
         <a href={resume} download>
           Download résumé
         </a>

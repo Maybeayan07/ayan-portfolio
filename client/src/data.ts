@@ -215,7 +215,7 @@ export const experiences: Experience[] = [
       "Assisted with enterprise IT operations and infrastructure maintenance. Resolved hardware and software issues for staff and worked with real-world corporate IT systems.",
     achievements: [
       "Maintained enterprise IT infrastructure and systems",
-      "Resolved hardware and software issues for 50+ staff members",
+      "Resolved hardware and software issues for staff",
       "Documented IT procedures and best practices",
       "Learned workplace troubleshooting and technical support",
     ],
@@ -228,7 +228,7 @@ export const experiences: Experience[] = [
     description:
       "Worked remotely on IT-related tasks with virtual collaboration. Delivered assignments independently and gained exposure to professional software workflows.",
     achievements: [
-      "Complete remote IT projects independently",
+      "Completed remote IT projects independently",
       "Collaborated with distributed team members virtually",
       "Learned professional development practices",
       "Delivered high-quality work in remote environment",

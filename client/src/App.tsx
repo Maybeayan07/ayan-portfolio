@@ -24,8 +24,21 @@ const links = ["Projects", "About", "Skills", "Experience", "Contact"];
 const work = [...projects].sort(
   (a, b) => Number(b.featured) - Number(a.featured)
 );
+const demo = work.find(p => p.video)!;
 function Projects() {
+  const [query, setQuery] = useState("");
+  const player = useRef<HTMLVideoElement>(null);
+  const [started, setStarted] = useState(false);
   const [featured, setFeatured] = useState(false);
+  const matches = work.filter(
+    p =>
+      (!featured || p.featured) &&
+      [p.title, ...p.technologies]
+        .join(" ")
+        .toLowerCase()
+        .includes(query.trim().toLowerCase())
+  );
+
   const [active, setActive] = useState<Project>();
   const dialog = useRef<HTMLDialogElement>(null);
   return (
@@ -35,6 +48,53 @@ function Projects() {
         <h2>
           Project <em>index</em>
         </h2>
+      </div>
+      <article className="spot">
+        <div className="clip">
+          <video
+            ref={player}
+            controls={started}
+            poster="/ninja.webp"
+            preload="none"
+            playsInline
+            muted
+
+            aria-label="A hand movement slices virtual fruit on a laptop screen"
+            onEnded={() => setStarted(false)}
+          >
+            <source src="/ninja.webm" type="video/webm" />
+            <source src={demo.video} type="video/mp4" />
+          </video>
+          {!started && (
+            <button
+              onClick={() => {
+                setStarted(true);
+                player.current?.play().catch(() => setStarted(false));
+              }}
+            >
+              ▶　Play demo
+            </button>
+          )}
+        </div>
+        <div className="story">
+          <small>Featured / Computer vision</small>
+          <h3>{demo.title}</h3>
+          <p>
+            I turned a webcam into a game controller. MediaPipe tracks the
+            player’s hand, and the game checks where its path crosses a fruit to
+            register each slice.
+          </p>
+          <small>Python　/　OpenCV　/　MediaPipe</small>
+        </div>
+      </article>
+      <div className="bar tools">
+        <input
+          type="search"
+          placeholder="Search by project or technology"
+          aria-label="Search projects"
+          value={query}
+          onChange={e => setQuery(e.target.value)}
+        />
         <div className="filters">
           {["All work", "Featured"].map((label, i) => (
             <button
@@ -47,24 +107,30 @@ function Projects() {
           ))}
         </div>
       </div>
-      {work
-        .filter(p => !featured || p.featured)
-        .map((p, i) => (
-          <button
-            className="entry"
-            key={p.id}
-            aria-haspopup="dialog"
-            onClick={() => {
-              setActive(p);
-              dialog.current?.showModal();
-            }}
-          >
-            <small>0{i + 1}</small>
-            <strong>{p.title}</strong>
-            <span>{p.technologies.slice(0, 2).join(" / ")}</span>
-            <Plus />
-          </button>
-        ))}
+      {!matches.length && (
+        <p role="status">
+          No matching projects. Try another search or select All work.
+        </p>
+      )}
+      {matches.map((p, i) => (
+        <button
+          className="entry"
+          key={p.id}
+          aria-haspopup="dialog"
+          onClick={() => {
+            setActive(p);
+            dialog.current?.showModal();
+          }}
+        >
+          <small>
+            0{i + 1}
+            {p.featured && <b aria-label="Featured"> ✦</b>}
+          </small>
+          <strong>{p.title}</strong>
+          <span>{p.technologies.slice(0, 2).join(" / ")}</span>
+          <Plus />
+        </button>
+      ))}
       <dialog
         ref={dialog}
         aria-labelledby="project-title"
@@ -88,9 +154,12 @@ function Projects() {
                 controls
                 playsInline
                 muted
-                src={active.video}
+
                 aria-label="Webcam hand tracking game demonstration"
-              />
+              >
+                <source src="/ninja.webm" type="video/webm" />
+                <source src={active.video} type="video/mp4" />
+              </video>
             ) : (
               <img
                 alt=""
@@ -271,11 +340,15 @@ export default function App() {
                   {e.role} {e.duration}
                 </small>
                 <h3>{e.company}</h3>
-                <p>
-                  {e.description}{" "}
-                  {e.id === "1" &&
-                    "I also documented IT procedures and best practices."}
-                </p>
+                <p>{e.description}</p>
+                <details>
+                  <summary>Responsibilities</summary>
+                  <ul>
+                    {e.achievements.map(item => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </details>
               </div>
             ))}
             <h3 id="certifications">Certifications</h3>
@@ -283,7 +356,11 @@ export default function App() {
               .filter(c => c.id !== "3")
               .map(c => (
                 <p key={c.id}>
-                  {c.title} · {c.date}
+                  {c.title}
+                  <br />
+                  <small>
+                    {c.issuer} · {c.date}
+                  </small>
                 </p>
               ))}
           </div>

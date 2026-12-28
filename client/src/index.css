@@ -475,3 +475,98 @@ figcaption small {
     gap: 12px;
   }
 }
+.spot {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  align-items: center;
+  background: var(--ink);
+  color: var(--paper);
+}
+.clip {
+  position: relative;
+  height: 100%;
+  min-height: 380px;
+}
+.clip video {
+  position: absolute;
+  inset: 0;
+  max-height: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+.clip video[controls] {
+  object-fit: contain;
+  background: black;
+}
+.clip button {
+  position: absolute;
+  bottom: 22px;
+  left: 22px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 14px 24px;
+  border-radius: 36px;
+}
+.clip button:hover {
+  color: var(--red);
+}
+.story {
+  padding: clamp(26px, 5vw, 82px);
+}
+.story h3 {
+  font-size: clamp(2rem, 4vw, 4rem);
+  max-width: 13ch;
+}
+.story small {
+  color: #ff9c74;
+}
+.story p {
+  color: #e6e5df;
+}
+.tools {
+  margin: 22px 0;
+}
+.tools input {
+  margin: 0;
+  width: min(100%, 360px);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #888;
+}
+.tools input::placeholder {
+  color: #575752;
+}
+.entry b {
+  color: var(--red);
+}
+details {
+  margin: -10px 0 36px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--red);
+}
+li {
+  margin-block: 8px;
+}
+@media (max-width: 800px) {
+  .spot {
+    grid-template-columns: 100%;
+  }
+  .clip {
+    min-height: 0;
+    height: min(72vw, 390px);
+  }
+  .tools input {
+    margin-bottom: 16px;
+  }
+  .entry b {
+    display: block;
+  }
+  .story small {
+    font-size: 0.68rem;
+    letter-spacing: 0;
+  }
+}
