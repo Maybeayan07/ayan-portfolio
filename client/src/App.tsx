@@ -15,7 +15,17 @@ import {
   ArrowUp,
   Menu,
   X,
-  Plus,
+  ArrowLeft,
+  ArrowRight,
+  Search,
+  AudioLines,
+  ScanEye,
+  Hand,
+  Bot,
+  House,
+  BookOpen,
+  ShoppingBag,
+  Sprout,
   Award,
   Pause,
   Play,
@@ -26,19 +36,63 @@ const work = [...projects].sort(
   (a, b) => Number(b.featured) - Number(a.featured)
 );
 const demo = work.find(p => p.video)!;
+const archive = [
+  ["8", Sprout, "IoT", "#86efbc"],
+  ["9", Bot, "Conversational AI", "#a399ff"],
+  ["4", House, "Regression", "#ffb968"],
+  ["6", ShoppingBag, "Mobile", "#ff99bd"],
+  ["5", BookOpen, "Desktop", "#6fdbff"],
+  ["3", AudioLines, "Voice", "#62edff"],
+  ["7", Hand, "Gestures", "#ffba63"],
+  ["1", ScanEye, "Vision", "#a8baff"],
+] as const;
 function Projects() {
+  const track = useRef<HTMLDivElement>(null);
+  const [ends, setEnds] = useState([true, false]);
+  function measure() {
+    const el = track.current;
+    if (el)
+      setEnds([
+        el.scrollLeft < 2,
+        el.scrollWidth - el.scrollLeft - el.clientWidth < 2,
+      ]);
+  }
+  function shift(direction: number) {
+    const el = track.current;
+    if (el?.firstElementChild)
+      el.scrollBy({
+        left: direction * (el.firstElementChild.clientWidth + 18),
+      });
+  }
+
   const [query, setQuery] = useState("");
   const player = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
   const [featured, setFeatured] = useState(false);
-  const matches = work.filter(
-    p =>
-      (!featured || p.featured) &&
-      [p.title, ...p.technologies]
-        .join(" ")
-        .toLowerCase()
-        .includes(query.trim().toLowerCase())
-  );
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    el.scrollLeft = 0;
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [query, featured]);
+  const matches = archive
+    .map(([id, Icon, category, tone]) => ({
+      project: work.find(p => p.id === id)!,
+      Icon,
+      category,
+      tone,
+    }))
+    .filter(
+      ({ project: p, category }) =>
+        (!featured || p.featured) &&
+        [p.title, category, ...p.technologies]
+          .join(" ")
+          .toLowerCase()
+          .includes(query.trim().toLowerCase())
+    );
 
   const [active, setActive] = useState<Project>();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -145,50 +199,82 @@ function Projects() {
           </article>
         ))}
       </div>
-      <div className="bar tools">
-        <input
-          type="search"
-          placeholder="Search by project or technology"
-          aria-label="Search projects"
-          value={query}
-          onChange={e => setQuery(e.target.value)}
-        />
-        <div className="filters">
-          {["All work", "Featured"].map((label, i) => (
+      <div className="archive">
+        <div className="tools">
+          <h3>Project library</h3>
+          <label className="find">
+            <Search aria-hidden="true" />
+            <input
+              type="search"
+              placeholder="Search projects or tools"
+              aria-label="Search projects"
+              value={query}
+              onChange={e => setQuery(e.target.value)}
+            />
+          </label>
+          <div className="filters">
+            {["All work", "Featured"].map((label, i) => (
+              <button
+                key={label}
+                aria-pressed={featured === !!i}
+                onClick={() => setFeatured(!!i)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <div className="paging">
             <button
-              key={label}
-              aria-pressed={featured === !!i}
-              onClick={() => setFeatured(!!i)}
+              aria-label="Previous projects"
+              disabled={ends[0]}
+              onClick={() => shift(-1)}
             >
-              {label}
+              <ArrowLeft />
+            </button>
+            <button
+              aria-label="Next projects"
+              disabled={ends[1]}
+              onClick={() => shift(1)}
+            >
+              <ArrowRight />
+            </button>
+          </div>
+        </div>
+        <div
+          className="track"
+          ref={track}
+          onScroll={measure}
+          role="group"
+          aria-label="Browse projects"
+        >
+          {matches.map(({ project: p, Icon, category, tone }) => (
+            <button
+              className="entry"
+              key={p.id}
+              aria-haspopup="dialog"
+              onClick={() => {
+                setActive(p);
+                dialog.current?.showModal();
+              }}
+            >
+              <span className="kind" style={{ color: tone }}>
+                <Icon />
+                <small>{category}</small>
+              </span>
+              <strong>{p.title}</strong>
+              <span className="tech">
+                {p.technologies.slice(0, 2).join(" · ")}
+                <ArrowUpRight />
+              </span>
             </button>
           ))}
         </div>
+        {!matches.length && (
+          <p role="status">
+            No matching projects. Try another search or select All work.
+          </p>
+        )}
       </div>
-      {!matches.length && (
-        <p role="status">
-          No matching projects. Try another search or select All work.
-        </p>
-      )}
-      {matches.map((p, i) => (
-        <button
-          className="entry"
-          key={p.id}
-          aria-haspopup="dialog"
-          onClick={() => {
-            setActive(p);
-            dialog.current?.showModal();
-          }}
-        >
-          <small>
-            0{i + 1}
-            {p.featured && <b aria-label="Featured"> ✦</b>}
-          </small>
-          <strong>{p.title}</strong>
-          <span>{p.technologies.slice(0, 2).join(" / ")}</span>
-          <Plus />
-        </button>
-      ))}
       <dialog
         ref={dialog}
         aria-labelledby="project-title"
@@ -267,7 +353,7 @@ export default function App() {
     );
     document
       .querySelectorAll(
-        "section h2, .raft, .entry, .snapshot, .schools li, .matrix, .job, .proof article, #contact .actions"
+        "section h2, .raft, .archive, .snapshot, .schools li, .matrix, .job, .proof article, #contact .actions"
       )
       .forEach(node => observer.observe(node));
     return () => observer.disconnect();
