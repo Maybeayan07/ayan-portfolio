@@ -55,7 +55,7 @@ em,
   color: var(--red);
 }
 :focus-visible {
-  outline: 3px solid #ffb347;
+  outline: 3px solid #d4f4e7;
   outline-offset: 4px;
 }
 svg {
@@ -391,7 +391,7 @@ header {
   letter-spacing: -0.04em;
 }
 .logo span {
-  color: #ffa936;
+  color: #b0deca;
   transform: skew(-12deg);
   margin: 0 3px;
 }
@@ -511,7 +511,7 @@ header {
 }
 .labels small:before {
   content: "+";
-  color: #ffb044;
+  color: #b0deca;
   margin-right: 10px;
 }
 .meta {
@@ -723,7 +723,7 @@ nav {
   display: flex;
 }
 .raft:nth-child(2) {
-  --tone: #ffbe64;
+  --tone: #b0deca;
   --tilt: 0deg;
   --speed: 4s;
   --offset: -3s;
@@ -996,7 +996,7 @@ nav {
   position: absolute;
   bottom: 0;
   left: 0;
-  background: #ffbc64;
+  background: #b0deca;
   color: #08101c;
   padding: 10px 18px;
 }
@@ -1036,7 +1036,7 @@ nav {
 .schools small,
 .job small,
 .proof small {
-  color: #ffbc64;
+  color: #b0deca;
 }
 #skills h2 {
   font:
@@ -1064,7 +1064,7 @@ nav {
 .layers button[aria-pressed="true"],
 .layers button:hover {
   background: none;
-  border-color: #edb779;
+  border-color: #a6d9c5;
   color: #fff;
 }
 #stack .change {
@@ -1139,13 +1139,13 @@ nav {
   border-right: 5px solid var(--red);
 }
 .proof article:last-child {
-  border-right-color: #ffbc64;
+  border-right-color: #b0deca;
 }
 .proof svg {
   flex: none;
   width: 42px;
   height: 42px;
-  color: #ffbc64;
+  color: #b0deca;
 }
 .proof strong {
   margin-bottom: 0;
